@@ -1,0 +1,17 @@
+.main-wrapper {
+  max-width: 500px;
+  margin: 70px auto;
+  padding: 50px;
+  border: 4px solid rgb(110, 111, 112);
+  border-radius: 30px;
+}
+
+.tab-buttons button {
+  width: 120px;
+}
+
+.inner-card {
+  padding: 30px;
+  border: 2px solid silver;
+  border-radius: 20px;
+}

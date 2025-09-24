@@ -1,0 +1,14 @@
+.transaction-wrapper {
+  max-width: 800px;
+  margin: 3rem auto;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.transaction-wrapper .tab-buttons .btn {
+  flex: 1;
+}
+
+.transaction-wrapper .inner-card {
+  border-radius: 1rem;
+}
