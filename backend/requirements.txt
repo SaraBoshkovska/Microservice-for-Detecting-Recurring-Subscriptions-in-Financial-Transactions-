@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy>=1.4
+asyncpg
+fastapi-users[sqlalchemy2]
+fastapi-users-db-sqlalchemy
+slowapi
+python-dotenv
+pydantic-settings
+fastapi-mail
+
+

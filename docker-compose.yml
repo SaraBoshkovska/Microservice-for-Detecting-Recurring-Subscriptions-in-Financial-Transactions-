@@ -1,0 +1,58 @@
+version: "3.8"
+services:
+  #ova startuva Posthres server vnatre vo nasiot kontejner.
+  db:
+    #containerot se builda preku postgres image
+    image: postgres:15
+
+    #Environment variables go konfiguriraat Postgres kontejnerot pri startup.
+    #databazata vo nasiot kontejner e istata so taa do koja se konektirame preku pgAdmin
+    #bidejki imame napraveno bind na nasata db od postgres porta so portata na ovoj servis odnosno so docker db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: subscriptions_db
+    #volumes se koristat koga sakame da gi zacuvame podatocite koi se koristat i se izgenerirani
+    #od Docker kontejnerite. Po default podatocite ke bidat izgubeni koga kontejnerot bi se trgnal.
+
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+    #When something on my host asks for localhost:5432, forward that traffic to the Postgres server running inside the container on its port 5432.”
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: diplomska-backend
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql+asyncpg://user:password@db:5432/subscriptions_db
+      SECRET_KEY: ${SECRET_KEY}          
+      RESET_TOKEN_SECRET: ${RESET_TOKEN_SECRET}
+      VERIFICATION_SECRET: ${VERIFICATION_SECRET}
+      FRONTEND_URL: ${FRONTEND_URL}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL}
+    env_file:
+        - .env  
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
